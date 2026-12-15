@@ -131,11 +131,13 @@ textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px
 <input id="sugName" placeholder="Seu nome (opcional)">
 <textarea id="sugText" rows="3" placeholder="Escreva uma sugestão ou modificação pedida..."></textarea>
 <button class="primary" onclick="addSuggestion()">Registrar sugestão</button>
-<button onclick="suggestionIssue()">Enviar sugestão ao repositório principal</button>
-<button onclick="changesIssue()">Comunicar alterações ao repositório principal</button>
+<button onclick="suggestionIssue()">Enviar sugestão</button>
+<button onclick="changesIssue()">Comunicar alterações</button>
 <ul id="sugList"></ul></div>
 <script>
+const BOARD_VERSION=2;
 const DEFAULT={
+version:BOARD_VERSION,
 cols:[
 {name:"Concluído",color:"#16a34a",cards:[
 {t:"Fase 0 — Setup",d:"Next.js, login, banco, CI",tag:"14/12"},
@@ -167,22 +169,34 @@ branches:[
 suggestions:[]};
 let state=JSON.parse(localStorage.getItem("portal-kanban")||"null")||structuredClone(DEFAULT);
 function save(){localStorage.setItem("portal-kanban",JSON.stringify(state));render()}
-// Migração 15/12/2026: quem já abriu/editou a página tem o quadro salvo no
-// navegador e não veria a atualização publicada. Atualiza só os cartões
-// conhecidos, preservando edições e sugestões locais.
-(function migrateFase3(){
+// Versionamento do quadro (15/12/2026): quem já abriu/editou a página tem
+// o estado salvo no navegador e não veria atualizações publicadas. A cada
+// nova versão publicada (BOARD_VERSION), mescla o que falta do DEFAULT —
+// colunas e cartões novos entram, cartões conhecidos têm descrição/etiqueta
+// atualizadas — preservando cartões próprios, edições de título, ramos e
+// sugestões locais. Para publicar uma atualização do quadro: editar o
+// DEFAULT e subir BOARD_VERSION.
+(function migrateBoard(){
   if(!state||!Array.isArray(state.cols))return;
-  let changed=false;
-  const all=state.cols.flatMap(c=>c.cards||[]);
-  const fase3=all.find(k=>k.t&&k.t.startsWith("Fase 3"));
-  if(fase3&&fase3.tag==="aguarda start"){fase3.tag="autorizada 15/12";changed=true}
-  const colFase3=state.cols.find(c=>(c.cards||[]).includes(fase3));
-  if(colFase3&&colFase3.name==="Próxima"){colFase3.name="Em andamento";changed=true}
-  if(!all.some(k=>k.t==="Sincronização da documentação")){
-    const done=state.cols.find(c=>c.name==="Concluído");
-    if(done){done.cards.push({t:"Sincronização da documentação",d:"PR #8: docs da master na develop, prompts antigos removidos",tag:"15/12"});changed=true}
+  if((state.version||1)>=BOARD_VERSION)return;
+  for(const dc of DEFAULT.cols){
+    let col=state.cols.find(c=>c.name===dc.name);
+    if(!col){col={name:dc.name,color:dc.color,cards:[]};state.cols.push(col)}
+    for(const dk of dc.cards){
+      const all=state.cols.flatMap(c=>c.cards||[]);
+      const found=all.find(k=>k.t===dk.t);
+      if(!found)col.cards.push(structuredClone(dk));
+      else{found.d=dk.d;found.tag=dk.tag;
+        // Cartão conhecido acompanha a coluna publicada (ex.: Fase 3
+        // saiu de "Próxima" para "Em andamento"); cartões próprios ficam.
+        const from=state.cols.find(c=>(c.cards||[]).includes(found));
+        if(from&&from!==col){from.cards=from.cards.filter(k=>k!==found);col.cards.push(found)}}
+    }
   }
-  if(changed)localStorage.setItem("portal-kanban",JSON.stringify(state));
+  // Coluna antiga "Próxima" virou "Em andamento" na v2: remove se vazia.
+  state.cols=state.cols.filter(c=>c.name!=="Próxima"||(c.cards||[]).length>0);
+  state.version=BOARD_VERSION;
+  localStorage.setItem("portal-kanban",JSON.stringify(state));
 })();
 function showView(name){for(const v of ["kanban","mapa","estrutura","regras"]){document.getElementById("view-"+v).classList.toggle("active",v===name);document.getElementById("tab-"+v).classList.toggle("active",v===name)}}
 function addBranch(){const name=prompt("Nome do novo ramo:");if(name){state.branches.push({name,color:"#2563eb",items:[]});save()}}
@@ -219,10 +233,10 @@ function addSuggestion(){const text=document.getElementById("sugText").value.tri
  state.suggestions.push({name:document.getElementById("sugName").value.trim(),text,date:new Date().toLocaleString("pt-BR")});
  document.getElementById("sugText").value="";save()}
 function suggestionIssue(){const text=document.getElementById("sugText").value.trim();if(!text)return alert("Escreva a sugestão primeiro.");
- const url="https://github.com/LeviDantas01/portal-treinamento/issues/new?title="+encodeURIComponent("Sugestão Kanban/Mapa: "+text.slice(0,60))+"&body="+encodeURIComponent(text);
+ const url="https://github.com/LeviDantas01/portal-treinamento-kanban/issues/new?title="+encodeURIComponent("Sugestão Kanban/Mapa: "+text.slice(0,60))+"&body="+encodeURIComponent(text);
  window.open(url,"_blank")}
 function changesIssue(){const body="Alterações feitas no kanban/mapa mental (exportadas da página pública) para observação e incorporação ao repositório principal portal-treinamento:\n\n```json\n"+JSON.stringify(state,null,2).slice(0,6000)+"\n```";
- const url="https://github.com/LeviDantas01/portal-treinamento/issues/new?title="+encodeURIComponent("Kanban/Mapa: alterações para incorporar")+"&body="+encodeURIComponent(body);
+ const url="https://github.com/LeviDantas01/portal-treinamento-kanban/issues/new?title="+encodeURIComponent("Kanban/Mapa: alterações para incorporar")+"&body="+encodeURIComponent(body);
  window.open(url,"_blank")}
 function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="portal-kanban-alteracoes.json";a.click()}
 function importJSON(input){const f=input.files[0];if(!f)return;f.text().then(t=>{state=JSON.parse(t);save()})}
