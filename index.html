@@ -142,9 +142,10 @@ cols:[
 {t:"Fase 1 — Cursos e admin",d:"Cursos, módulos, aulas, configurações",tag:"14/12"},
 {t:"Fase 2 — Aluno e progresso",d:"Player, retomada, prazo, expiração",tag:"14/12"},
 {t:"Regras de negócio",d:"Documento atualizado p/ chefia (LMS)",tag:"15/12"},
-{t:"Redesenho das fases",d:"Prompts 03–09 do Kiro prontos",tag:"15/12"}]},
-{name:"Próxima",color:"#2563eb",cards:[
-{t:"Fase 3 — Organizações e trilhas",d:"Admin da organização, grupos, trilhas, isolamento",tag:"aguarda start"}]},
+{t:"Redesenho das fases",d:"Prompts 03–09 do Kiro prontos",tag:"15/12"},
+{t:"Sincronização da documentação",d:"PR #8: docs da master na develop, prompts antigos removidos",tag:"15/12"}]},
+{name:"Em andamento",color:"#2563eb",cards:[
+{t:"Fase 3 — Organizações e trilhas",d:"Admin da organização, grupos, trilhas, isolamento",tag:"autorizada 15/12"}]},
 {name:"Planejado",color:"#9333ea",cards:[
 {t:"Fase 4 — Tipos de aula",d:"SCORM, PDF, Word, imagens, vídeo",tag:""},
 {t:"Fase 5 — Exercícios e avaliações",d:"Prática x avaliação, certificado",tag:""},
@@ -166,6 +167,23 @@ branches:[
 suggestions:[]};
 let state=JSON.parse(localStorage.getItem("portal-kanban")||"null")||structuredClone(DEFAULT);
 function save(){localStorage.setItem("portal-kanban",JSON.stringify(state));render()}
+// Migração 15/12/2026: quem já abriu/editou a página tem o quadro salvo no
+// navegador e não veria a atualização publicada. Atualiza só os cartões
+// conhecidos, preservando edições e sugestões locais.
+(function migrateFase3(){
+  if(!state||!Array.isArray(state.cols))return;
+  let changed=false;
+  const all=state.cols.flatMap(c=>c.cards||[]);
+  const fase3=all.find(k=>k.t&&k.t.startsWith("Fase 3"));
+  if(fase3&&fase3.tag==="aguarda start"){fase3.tag="autorizada 15/12";changed=true}
+  const colFase3=state.cols.find(c=>(c.cards||[]).includes(fase3));
+  if(colFase3&&colFase3.name==="Próxima"){colFase3.name="Em andamento";changed=true}
+  if(!all.some(k=>k.t==="Sincronização da documentação")){
+    const done=state.cols.find(c=>c.name==="Concluído");
+    if(done){done.cards.push({t:"Sincronização da documentação",d:"PR #8: docs da master na develop, prompts antigos removidos",tag:"15/12"});changed=true}
+  }
+  if(changed)localStorage.setItem("portal-kanban",JSON.stringify(state));
+})();
 function showView(name){for(const v of ["kanban","mapa","estrutura","regras"]){document.getElementById("view-"+v).classList.toggle("active",v===name);document.getElementById("tab-"+v).classList.toggle("active",v===name)}}
 function addBranch(){const name=prompt("Nome do novo ramo:");if(name){state.branches.push({name,color:"#2563eb",items:[]});save()}}
 function editBranch(bi){const name=prompt("Nome do ramo:",state.branches[bi].name);if(name!==null){state.branches[bi].name=name;save()}}
