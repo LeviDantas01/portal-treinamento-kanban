@@ -30,6 +30,7 @@ textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px
 <button id="tab-kanban" class="active" onclick="showView('kanban')">Kanban</button>
 <button id="tab-mapa" onclick="showView('mapa')">Mapa mental</button>
 <button id="tab-estrutura" onclick="showView('estrutura')">Estrutura</button>
+<button id="tab-regras" onclick="showView('regras')">Regras de negócio</button>
 </nav>
 <section id="view-kanban" class="view active"><h2>Kanban</h2><div class="board" id="board"></div></section>
 <section id="view-mapa" class="view"><h2>Mapa mental</h2>
@@ -40,6 +41,92 @@ textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px
 <p style="color:#667">Fonte única do mapa mental. Edite ramos e itens aqui (ou direto no mapa) e os dois ficam sincronizados. Use "Comunicar alterações ao repositório principal" para registrar no git principal.</p>
 <div id="structure"></div>
 <button class="primary" onclick="addBranch()">+ Novo ramo</button></section>
+<section id="view-regras" class="view"><h2>Regras de negócio</h2>
+<p style="color:#667">Documento atualizado em 15/12/2026. Também disponível no <a href="https://great-child-6e5.notion.site/Portal-de-Treinamento-LMS-de-Educa-o-Corporativa-437325f02a1780dc99f4e82b9945f261" target="_blank">Notion</a> para comentários.</p>
+<div class="branch" style="line-height:1.55"><p>Documento para apresentação e discussão das regras do Portal de Treinamento. Reúne somente as regras de funcionamento da plataforma, sem detalhes técnicos de construção. Atualizado em 15/12/2026 com a direção de LMS de educação corporativa.</p>
+<h3>1. O que é a plataforma</h3>
+<p>O Portal de Treinamento é uma plataforma de <strong>educação corporativa</strong> (um LMS, sistema de gestão de aprendizagem), fácil de usar e robusta, customizável e pensada também para ser oferecida como ferramenta para outras unidades e organizações.</p>
+<p>Os cursos dos sistemas <strong>Klingo</strong> e <strong>KLIS</strong> são os primeiros conteúdos, não o limite da plataforma. Cada organização pode criar seus próprios cursos, treinamentos e trilhas de conhecimento.</p>
+<p>A plataforma organiza cursos, módulos, aulas, trilhas, exercícios, avaliações, discussão, progresso, prazos e certificados, para que a empresa saiba quem foi treinado, em quê, até onde cada pessoa avançou e quem concluiu dentro do prazo.</p>
+<h3>2. Organizações, público e acesso</h3>
+<ul>
+<li>A plataforma atende várias <strong>organizações</strong> (por exemplo, a Wisetech, clínicas, laboratórios e outras unidades que venham a usar a ferramenta).</li>
+<li>Cada organização tem seu <strong>administrador</strong>, que cria e mantém os cursos, treinamentos, trilhas, grupos e usuários da própria organização.</li>
+<li>Existe também a <strong>administração geral</strong> da plataforma, responsável pelas organizações, pelos cursos comuns a todas e pelas configurações gerais. A administração é feita por um grupo, não depende de uma única pessoa.</li>
+<li>O aluno pode ser funcionário de uma organização ou pessoa física avulsa, sem vínculo com organização.</li>
+<li>Os dados de uma organização <strong>não são visíveis para outra</strong> organização: cursos, trilhas, usuários, discussões e relatórios ficam isolados por organização. Cursos comuns só aparecem para quem foi matriculado neles.</li>
+<li>A plataforma é <strong>customizável</strong> por organização, por exemplo com nome, logo e cores próprias.</li>
+<li>O cadastro é <strong>somente por convite</strong>. Não existe cadastro aberto.</li>
+<li>Ter conta não dá acesso automático a nenhum curso. O acesso é sempre por <strong>matrícula</strong>: cada aluno só enxerga e cursa aquilo em que foi matriculado.</li>
+</ul>
+<h3>3. Cursos, módulos e trilhas</h3>
+<ul>
+<li>O administrador da organização cria novos cursos e treinamentos para a sua organização. A administração geral pode criar cursos comuns, como os de Klingo e KLIS.</li>
+<li>Dentro de cada curso, o conteúdo é dividido em <strong>módulos</strong>. Nos cursos de sistema, os módulos seguem as funções de trabalho (por exemplo, recepção, laboratório e faturamento).</li>
+<li>Nem todo módulo é obrigatório para todo aluno. Por exemplo, uma recepcionista não precisa concluir o módulo de faturamento.</li>
+<li>Módulos e aulas <strong>obrigatórios</strong> seguem ordem sequencial: o aluno só avança depois de concluir a etapa anterior. Módulos e aulas <strong>opcionais</strong> ficam abertos, sem travar o avanço e sem serem exigidos para a conclusão.</li>
+<li><strong>Trilhas de conhecimento</strong> agrupam cursos em uma sequência de formação. Uma trilha pode ser vinculada a uma <strong>organização</strong>, a um <strong>grupo da organização</strong> (por exemplo, recepção ou laboratório) ou a um <strong>usuário</strong> específico. Quem é alcançado pela trilha é matriculado nos cursos dela.</li>
+<li>No curso de Klingo, a estrutura prevista começa por fundamentos, comum a todos, e segue pelas áreas de trabalho: agendamento, recepção, consultório, autorizações, laboratório e laudos, internação e centro cirúrgico, faturamento, financeiro, suprimentos, relacionamento e gestão, encerrando com configurações, voltado ao perfil mais avançado.</li>
+</ul>
+<h3>4. Formatos de aula</h3>
+<p>Uma aula pode ser apresentada em diferentes formatos:</p>
+<ul>
+<li><strong>Vídeo</strong>, por link;</li>
+<li>conteúdo HTML no padrão <strong>SCORM</strong>, por exemplo gerado a partir de uma apresentação;</li>
+<li>documento <strong>Word</strong>;</li>
+<li>documento <strong>PDF</strong>;</li>
+<li><strong>imagens</strong> anexadas à aula.</li>
+</ul>
+<p>O progresso e a conclusão são registrados para todos os formatos, respeitando a ordem sequencial dos itens obrigatórios.</p>
+<h3>5. Núcleos de discussão</h3>
+<ul>
+<li>A plataforma tem <strong>núcleos de discussão por tema e por curso</strong>, para dúvidas e troca de experiências entre os alunos.</li>
+<li>Só participa quem tem acesso àquele curso ou àquela organização. Discussão de uma organização não é visível para outra.</li>
+<li>A administração modera os núcleos: pode fixar, fechar e ocultar tópicos e respostas inadequados.</li>
+</ul>
+<h3>6. Exercícios e avaliações</h3>
+<p>Exercícios de aprendizado e avaliações são <strong>tópicos distintos</strong>:</p>
+<ul>
+<li><strong>Exercício de aprendizado</strong>: serve para praticar. O aluno recebe retorno imediato, com a explicação das respostas, pode repetir quantas vezes quiser e não é reprovado. Exercício não trava o avanço no curso.</li>
+<li><strong>Avaliação</strong>: serve para medir e registrar o resultado. Pode existir ao final de um módulo e ao final do curso. - Perguntas de múltipla escolha, com uma alternativa correta, e de verdadeiro ou falso. Sem perguntas dissertativas nesta versão, pois exigiriam correção manual. - De 5 a 10 perguntas por avaliação, sorteadas de um banco de perguntas e embaralhadas a cada tentativa. - Nota mínima de aprovação de <strong>70%</strong>, ajustável pela administração. - Tentativas ilimitadas dentro do prazo do curso; vale a melhor nota. Ao enviar, o aluno vê a nota e revisa pergunta a pergunta, com a explicação da resposta correta. - Quem é reprovado refaz a avaliação desde o início. A reprovação fica registrada como <strong>marco</strong> no histórico do aluno (data, avaliação, nota e número da tentativa) e aprovar depois não apaga esse registro.</li>
+</ul>
+<h3>7. Prazo, progresso e conclusão</h3>
+<ul>
+<li>Ao iniciar um curso, o aluno tem <strong>30 dias</strong> para concluí-lo. O prazo é configurável: existe um prazo padrão da plataforma e, quando necessário, um prazo próprio por curso ou trilha.</li>
+<li>Se o prazo vencer sem a conclusão, a tentativa expira e o aluno <strong>recomeça do zero</strong>, apagando todo o progresso da tentativa anterior, inclusive avaliações já aprovadas. O histórico expirado fica guardado só para consulta da administração.</li>
+<li>Um módulo só é concluído quando suas etapas obrigatórias são concluídas e, havendo avaliação do módulo, ela é aprovada.</li>
+<li>O curso só é concluído quando todas as exigências obrigatórias são cumpridas dentro do prazo, incluindo a avaliação final, quando houver.</li>
+<li>Conteúdo opcional não substitui etapa obrigatória pendente.</li>
+</ul>
+<h3>8. Certificado</h3>
+<ul>
+<li>Ao concluir o curso completo dentro do prazo, o aluno recebe um <strong>certificado</strong> digital com nome do aluno, curso, organização, carga horária, data de conclusão e código de verificação.</li>
+<li>Qualquer pessoa pode conferir a autenticidade pelo código, em página pública da plataforma.</li>
+<li>Não há certificado por módulo avulso.</li>
+</ul>
+<h3>9. Administração e relatórios</h3>
+<ul>
+<li>Administração geral: organizações, cursos comuns, configurações gerais e visão de toda a plataforma.</li>
+<li>Administrador da organização: cursos, trilhas, grupos, usuários, matrículas e relatórios <strong>somente da própria organização</strong>.</li>
+<li>Relatórios mostram, por organização, grupo, trilha, curso e aluno: quem está em curso, quem concluiu, quem expirou por prazo, notas e marcos de reprovação nas avaliações e certificados emitidos.</li>
+<li>Nesta versão não há papel separado de instrutor; essa separação só será avaliada se a equipe de conteúdo crescer.</li>
+</ul>
+<h3>10. Conteúdo e proteção das informações</h3>
+<ul>
+<li>Ainda não há cursos gravados. Existe um vídeo piloto de agendamento no Klingo como exemplo do padrão de aula.</li>
+<li>Conteúdo de sistema deve ser conferido antes da produção, para não ensinar telas ou regras desatualizadas.</li>
+<li>Nenhuma aula pode exibir dados reais de pacientes ou clientes. Quando um fluxo exigir cadastro na tela, usa-se paciente fictício de treinamento e qualquer nome é desfocado.</li>
+<li>O acesso ao conteúdo é restrito a alunos convidados e matriculados.</li>
+</ul>
+<h3>11. Pontos para decidir</h3>
+<ul>
+<li><strong>Aviso antes do vencimento</strong>: avisar o aluno por e-mail antes de o prazo expirar? Com quantos dias de antecedência?</li>
+<li><strong>Certificado de trilha</strong>: emitir certificado ao concluir uma trilha inteira, além do certificado por curso?</li>
+<li><strong>Papel de instrutor</strong>: manter a administração concentrada ou criar papel separado para quem produz conteúdo, se a equipe crescer?</li>
+<li><strong>Comercial</strong>: como a ferramenta será oferecida a outras unidades (licença, cobrança e suporte) — não bloqueia a construção, mas o modelo de organizações já nasce preparado para isso.</li>
+</ul>
+<h3>12. Estado atual</h3>
+<p>Já funcionam o cadastro de cursos, módulos e aulas em vídeo e a área do aluno, com reprodução das aulas e registro do progresso. As próximas etapas, já planejadas, são: organizações com administração própria, grupos e trilhas; os novos formatos de aula (SCORM, Word, PDF, imagens e vídeo); exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p></div></section>
 <div class="sug"><h2 style="margin-top:0">Sugestões</h2>
 <input id="sugName" placeholder="Seu nome (opcional)">
 <textarea id="sugText" rows="3" placeholder="Escreva uma sugestão ou modificação pedida..."></textarea>
@@ -79,7 +166,7 @@ branches:[
 suggestions:[]};
 let state=JSON.parse(localStorage.getItem("portal-kanban")||"null")||structuredClone(DEFAULT);
 function save(){localStorage.setItem("portal-kanban",JSON.stringify(state));render()}
-function showView(name){for(const v of ["kanban","mapa","estrutura"]){document.getElementById("view-"+v).classList.toggle("active",v===name);document.getElementById("tab-"+v).classList.toggle("active",v===name)}}
+function showView(name){for(const v of ["kanban","mapa","estrutura","regras"]){document.getElementById("view-"+v).classList.toggle("active",v===name);document.getElementById("tab-"+v).classList.toggle("active",v===name)}}
 function addBranch(){const name=prompt("Nome do novo ramo:");if(name){state.branches.push({name,color:"#2563eb",items:[]});save()}}
 function editBranch(bi){const name=prompt("Nome do ramo:",state.branches[bi].name);if(name!==null){state.branches[bi].name=name;save()}}
 function delBranch(bi){if(confirm("Excluir este ramo e seus itens?")){state.branches.splice(bi,1);save()}}
