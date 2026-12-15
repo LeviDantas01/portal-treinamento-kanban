@@ -235,11 +235,11 @@ function addSuggestion(){const text=document.getElementById("sugText").value.tri
 function suggestionIssue(){const text=document.getElementById("sugText").value.trim();if(!text)return alert("Escreva a sugestão primeiro.");
  const url="https://github.com/LeviDantas01/portal-treinamento-kanban/issues/new?title="+encodeURIComponent("Sugestão Kanban/Mapa: "+text.slice(0,60))+"&body="+encodeURIComponent(text);
  window.open(url,"_blank")}
-function changesIssue(){const body="Alterações feitas no kanban/mapa mental (exportadas da página pública) para observação e incorporação ao repositório principal portal-treinamento:\n\n```json\n"+JSON.stringify(state,null,2).slice(0,6000)+"\n```";
+function changesIssue(){const body="Alterações feitas no kanban/mapa mental (exportadas da página pública) para observação e incorporação ao repositório principal portal-treinamento:\n\n```json\n"+JSON.stringify(state,null,2)+"\n```";
  const url="https://github.com/LeviDantas01/portal-treinamento-kanban/issues/new?title="+encodeURIComponent("Kanban/Mapa: alterações para incorporar")+"&body="+encodeURIComponent(body);
  window.open(url,"_blank")}
 function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="portal-kanban-alteracoes.json";a.click()}
-function importJSON(input){const f=input.files[0];if(!f)return;f.text().then(t=>{state=JSON.parse(t);save()})}
+function importJSON(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{const s=JSON.parse(t);if(!s||!Array.isArray(s.cols)||!Array.isArray(s.branches))throw new Error("formato");for(const c of s.cols){if(!/^#[0-9a-fA-F]{6}$/.test(c.color||""))c.color="#2563eb";c.cards=Array.isArray(c.cards)?c.cards:[]}for(const b of s.branches){if(!/^#[0-9a-fA-F]{6}$/.test(b.color||""))b.color="#2563eb";b.items=Array.isArray(b.items)?b.items:[]}state=s;save()}catch(e){alert("Arquivo inválido: esperado JSON exportado desta página.")}})}
 function resetAll(){if(confirm("Restaurar o quadro original? As alterações locais serão apagadas.")){state=structuredClone(DEFAULT);save()}}
 render();
 </script></body></html>
