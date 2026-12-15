@@ -33,7 +33,8 @@ textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px
 <input id="sugName" placeholder="Seu nome (opcional)">
 <textarea id="sugText" rows="3" placeholder="Escreva uma sugestão ou modificação pedida..."></textarea>
 <button class="primary" onclick="addSuggestion()">Registrar sugestão</button>
-<button onclick="suggestionIssue()">Enviar como issue no GitHub</button>
+<button onclick="suggestionIssue()">Enviar sugestão ao repositório principal</button>
+<button onclick="changesIssue()">Comunicar alterações ao repositório principal</button>
 <ul id="sugList"></ul></div>
 <script>
 const DEFAULT={
@@ -95,6 +96,9 @@ function addSuggestion(){const text=document.getElementById("sugText").value.tri
  document.getElementById("sugText").value="";save()}
 function suggestionIssue(){const text=document.getElementById("sugText").value.trim();if(!text)return alert("Escreva a sugestão primeiro.");
  const url="https://github.com/LeviDantas01/portal-treinamento/issues/new?title="+encodeURIComponent("Sugestão Kanban/Mapa: "+text.slice(0,60))+"&body="+encodeURIComponent(text);
+ window.open(url,"_blank")}
+function changesIssue(){const body="Alterações feitas no kanban/mapa mental (exportadas da página pública) para observação e incorporação ao repositório principal portal-treinamento:\n\n```json\n"+JSON.stringify(state,null,2).slice(0,6000)+"\n```";
+ const url="https://github.com/LeviDantas01/portal-treinamento/issues/new?title="+encodeURIComponent("Kanban/Mapa: alterações para incorporar")+"&body="+encodeURIComponent(body);
  window.open(url,"_blank")}
 function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="portal-kanban-alteracoes.json";a.click()}
 function importJSON(input){const f=input.files[0];if(!f)return;f.text().then(t=>{state=JSON.parse(t);save()})}
