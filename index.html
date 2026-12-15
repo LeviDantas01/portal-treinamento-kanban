@@ -15,6 +15,7 @@ button.primary{background:#2563eb;color:#fff;border-color:#2563eb}.bar{display:f
 .branch li{margin:6px 0;font-size:13px}.branch li button{padding:0 5px;font-size:11px;margin-left:4px}
 textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0}
 .sug{background:#fff;border-radius:12px;padding:14px;margin-top:20px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{padding:10px 18px;font-size:15px;border-radius:999px}.tabs button.active{background:#1f2430;color:#fff;border-color:#1f2430}.view{display:none}.view.active{display:block}
 @media(max-width:900px){.board,.branches{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <h1>Portal de Treinamento — LMS de Educação Corporativa</h1>
@@ -25,10 +26,20 @@ textarea,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px
 <label style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importJSON(this)"></label>
 <button onclick="resetAll()">Restaurar original</button>
 </div>
-<h2>Kanban</h2><div class="board" id="board"></div>
-<h2>Mapa mental</h2>
+<nav class="tabs">
+<button id="tab-kanban" class="active" onclick="showView('kanban')">Kanban</button>
+<button id="tab-mapa" onclick="showView('mapa')">Mapa mental</button>
+<button id="tab-estrutura" onclick="showView('estrutura')">Estrutura</button>
+</nav>
+<section id="view-kanban" class="view active"><h2>Kanban</h2><div class="board" id="board"></div></section>
+<section id="view-mapa" class="view"><h2>Mapa mental</h2>
 <div class="center"><strong style="font-size:20px">LMS de Educação Corporativa</strong><div>fácil de usar, robusto e customizável</div></div>
 <div class="branches" id="branches"></div>
+<p style="color:#667">O mapa é gerado da mesma estrutura da aba Estrutura: alterou lá, o mapa muda junto.</p></section>
+<section id="view-estrutura" class="view"><h2>Estrutura do projeto</h2>
+<p style="color:#667">Fonte única do mapa mental. Edite ramos e itens aqui (ou direto no mapa) e os dois ficam sincronizados. Use "Comunicar alterações ao repositório principal" para registrar no git principal.</p>
+<div id="structure"></div>
+<button class="primary" onclick="addBranch()">+ Novo ramo</button></section>
 <div class="sug"><h2 style="margin-top:0">Sugestões</h2>
 <input id="sugName" placeholder="Seu nome (opcional)">
 <textarea id="sugText" rows="3" placeholder="Escreva uma sugestão ou modificação pedida..."></textarea>
@@ -68,6 +79,10 @@ branches:[
 suggestions:[]};
 let state=JSON.parse(localStorage.getItem("portal-kanban")||"null")||structuredClone(DEFAULT);
 function save(){localStorage.setItem("portal-kanban",JSON.stringify(state));render()}
+function showView(name){for(const v of ["kanban","mapa","estrutura"]){document.getElementById("view-"+v).classList.toggle("active",v===name);document.getElementById("tab-"+v).classList.toggle("active",v===name)}}
+function addBranch(){const name=prompt("Nome do novo ramo:");if(name){state.branches.push({name,color:"#2563eb",items:[]});save()}}
+function editBranch(bi){const name=prompt("Nome do ramo:",state.branches[bi].name);if(name!==null){state.branches[bi].name=name;save()}}
+function delBranch(bi){if(confirm("Excluir este ramo e seus itens?")){state.branches.splice(bi,1);save()}}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function render(){
  document.getElementById("board").innerHTML=state.cols.map((c,ci)=>`<section class="col" data-col="${ci}" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,${ci})">
@@ -78,6 +93,10 @@ function render(){
  <button onclick="addCard(${ci})">+ cartão</button></section>`).join("");
  document.getElementById("branches").innerHTML=state.branches.map((b,bi)=>`<div class="branch" style="border-top:5px solid ${b.color}">
  <h3 style="color:${b.color};margin:4px 0">${esc(b.name)}</h3><ul>
+ ${b.items.map((it,ii)=>`<li>${esc(it)}<button onclick="editItem(${bi},${ii})">editar</button><button onclick="delItem(${bi},${ii})">×</button></li>`).join("")}
+ </ul><button onclick="addItem(${bi})">+ item</button></div>`).join("");
+ document.getElementById("structure").innerHTML=state.branches.map((b,bi)=>`<div class="branch" style="border-top:5px solid ${b.color};margin-bottom:12px">
+ <h3 style="color:${b.color};margin:4px 0">${esc(b.name)} <button onclick="editBranch(${bi})">renomear</button><button onclick="delBranch(${bi})">excluir ramo</button></h3><ul>
  ${b.items.map((it,ii)=>`<li>${esc(it)}<button onclick="editItem(${bi},${ii})">editar</button><button onclick="delItem(${bi},${ii})">×</button></li>`).join("")}
  </ul><button onclick="addItem(${bi})">+ item</button></div>`).join("");
  document.getElementById("sugList").innerHTML=state.suggestions.map(s=>`<li><strong>${esc(s.name||"Anônimo")}:</strong> ${esc(s.text)} <small>(${esc(s.date)})</small></li>`).join("");
