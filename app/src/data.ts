@@ -29,7 +29,7 @@ export const DEFAULT: RawState = {
       { t: "Primeiro deploy (MVP interno)", d: "Fases 0–4 e correções levadas da develop para a master, que agora alimenta a publicação no Coolify (PR #32)", tag: "16/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
-      { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública; em revisão (PR #28) com 3 correções apontadas: banco de perguntas em curso publicado, visibilidade de marcos para o admin da organização e ordem de aulas e exercícios no módulo (issues #29, #30, #31)", tag: "16/12" },
+      { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública; em revisão (PR #28); correções das 3 issues da revisão já enviadas no PR (banco de perguntas em curso publicado, marcos visíveis ao admin da organização em cursos globais e ordem de aulas e exercícios no módulo — #29, #30, #31), além de carga horária do certificado configurável por curso, notas exibidas em %, mensagem conforme a situação da matrícula, link para verificar certificado na tela de login e contagem de itens concluídos no detalhe do aluno", tag: "16/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
       { t: "Fase 6 — Discussão", d: "Núcleos por tema e curso", tag: "" },
