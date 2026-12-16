@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 11
+export const BOARD_VERSION = 12
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -26,6 +26,7 @@ export const DEFAULT: RawState = {
       { t: "Fase 4 — Tipos de aula", d: "SCORM, PDF, Word, imagens, link; arquivo autenticado (PR #23)", tag: "15/12" },
       { t: "Correções da Fase 4", d: "Acentos do seed, galeria de imagens, status na hora e SCORM sem recarregar (PR #25, issue #24)", tag: "16/12" },
       { t: "Correção do botão Próxima", d: "Após concluir aula opcional, o botão aparecia liberado com a próxima obrigatória ainda bloqueada; agora só libera quando a sequência permite (PR #27, issue #26)", tag: "16/12" },
+      { t: "Primeiro deploy (MVP interno)", d: "Fases 0–4 e correções levadas da develop para a master, que agora alimenta a publicação no Coolify (PR #32)", tag: "16/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
       { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública; em revisão (PR #28) com 3 correções apontadas: banco de perguntas em curso publicado, visibilidade de marcos para o admin da organização e ordem de aulas e exercícios no módulo (issues #29, #30, #31)", tag: "16/12" },
