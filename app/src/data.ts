@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 5
+export const BOARD_VERSION = 6
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -24,9 +24,9 @@ export const DEFAULT: RawState = {
       { t: "Sincronização da documentação", d: "PR #8: docs da master na develop, prompts antigos removidos", tag: "15/12" },
       { t: "Fase 3 — Organizações e trilhas", d: "Papéis, grupos, trilhas, isolamento, arquivar curso (PR #12)", tag: "15/12" },
       { t: "Fase 4 — Tipos de aula", d: "SCORM, PDF, Word, imagens, link; arquivo autenticado (PR #23)", tag: "15/12" },
+      { t: "Correções da Fase 4", d: "Acentos do seed, galeria de imagens, status na hora e SCORM sem recarregar (PR #25, issue #24)", tag: "16/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
-      { t: "Correções da Fase 4", d: "Encoding do seed, imagens, status e SCORM sem recarregar (issue #24)", tag: "15/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
       { t: "Fase 5 — Exercícios e avaliações", d: "Prática x avaliação, certificado", tag: "" },

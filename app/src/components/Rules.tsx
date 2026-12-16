@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { NOTION_URL } from "@/data"
 
-const UPDATED = "15/12/2026"
+const UPDATED = "16/12/2026"
 
 type Section = { id: string; title: string; body: React.ReactNode }
 
@@ -125,7 +125,7 @@ const sections: Section[] = [
       ))}
     </div>
   ) },
-  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Ajustes finais dos formatos de aula estão em andamento. As próximas etapas, já planejadas, são: exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p> },
+  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Os ajustes finais dos formatos de aula também foram concluídos: imagens em tamanho legível, status de conclusão atualizado na hora e aula SCORM que não reinicia durante o uso. As próximas etapas, já planejadas, são: exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p> },
 ]
 
 const KEY_FACTS = [
