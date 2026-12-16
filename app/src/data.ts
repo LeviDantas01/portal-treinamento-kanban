@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 4
+export const BOARD_VERSION = 5
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -44,7 +44,7 @@ export const DEFAULT: RawState = {
   ],
   branches: [
     { name: "Organizações", color: "#2563eb", items: ["Admin da organização", "Grupos", "Isolamento de dados", "Customização (logo/cor)", "Vendável p/ outras unidades"] },
-    { name: "Conteúdo", color: "#16a34a", items: ["Cursos e módulos", "Trilhas de conhecimento", "Klingo e KLIS (primeiros)", "Aulas: vídeo, SCORM, Word, PDF, imagens"] },
+    { name: "Conteúdo", color: "#16a34a", items: ["Cursos e módulos", "Trilhas de conhecimento", "Klingo e KLIS (primeiros)", "Aulas: vídeo, SCORM, Word, PDF, imagens, link"] },
     { name: "Aluno", color: "#9333ea", items: ["Convite e matrícula", "Progresso e prazo de 30 dias", "Exercícios (prática)", "Avaliações (nota e marco)", "Certificado verificável"] },
     { name: "Comunidade", color: "#db2777", items: ["Discussão por tema", "Discussão por curso", "Moderação"] },
     { name: "Gestão", color: "#d97706", items: ["Relatórios por org/grupo/trilha", "Convites e e-mails", "Aviso de prazo", "Backup e release (Coolify)"] },

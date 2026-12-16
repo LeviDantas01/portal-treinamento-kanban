@@ -38,11 +38,17 @@ const sections: Section[] = [
   { id: "formatos", title: "Formatos de aula", body: <>
     <p>Uma aula pode ser apresentada em diferentes formatos:</p>
     <div className="flex flex-wrap gap-2">
-      {["Vídeo, por link", "HTML padrão SCORM (ex.: gerado de apresentação)", "Documento Word", "Documento PDF", "Imagens anexadas à aula"].map((f) => (
+      {["Vídeo, por link", "HTML padrão SCORM (ex.: gerado de apresentação)", "Documento Word", "Documento PDF", "Imagens anexadas à aula", "Link para página externa"].map((f) => (
         <Badge key={f} variant="outline" className="bg-muted/40 px-2.5 py-1 text-[13px] font-normal">{f}</Badge>
       ))}
     </div>
-    <p>O progresso e a conclusão são registrados para todos os formatos, respeitando a ordem sequencial dos itens obrigatórios.</p>
+    <p>O progresso e a conclusão são registrados para todos os formatos, respeitando a ordem sequencial dos itens obrigatórios. Cada formato tem sua regra de conclusão, sempre conferida pela plataforma:</p>
+    <UL>
+      <li><S>Vídeo:</S> concluído quando o aluno assiste a pelo menos 90% do vídeo.</li>
+      <li><S>SCORM:</S> concluído quando o próprio conteúdo informa que o aluno terminou ou foi aprovado.</li>
+      <li><S>Word, PDF, imagens e link:</S> concluídos quando o aluno marca <S>“Li e entendi”</S>, com registro da data.</li>
+    </UL>
+    <p>Os arquivos das aulas só podem ser abertos por quem está matriculado no curso, e cada tipo de arquivo tem um tamanho máximo. O conteúdo SCORM roda isolado do restante do portal, sem acesso aos dados do aluno.</p>
   </> },
   { id: "discussao", title: "Núcleos de discussão", body: <UL>
     <li>A plataforma tem <S>núcleos de discussão por tema e por curso</S>, para dúvidas e troca de experiências entre os alunos.</li>
@@ -119,7 +125,7 @@ const sections: Section[] = [
       ))}
     </div>
   ) },
-  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas em vídeo e a área do aluno, com reprodução das aulas e registro do progresso. As próximas etapas, já planejadas, são: organizações com administração própria, grupos e trilhas; os novos formatos de aula (SCORM, Word, PDF, imagens e vídeo); exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p> },
+  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Ajustes finais dos formatos de aula estão em andamento. As próximas etapas, já planejadas, são: exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p> },
 ]
 
 const KEY_FACTS = [
