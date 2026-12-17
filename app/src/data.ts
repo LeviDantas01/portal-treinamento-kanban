@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 14
+export const BOARD_VERSION = 15
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -30,7 +30,7 @@ export const DEFAULT: RawState = {
       { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública e carga horária configurável por curso; correções da revisão incluídas (banco de perguntas em curso publicado, marcos visíveis ao admin da organização em cursos globais e ordem de aulas e exercícios no módulo — issues #29, #30, #31); mesclada na develop (PR #28)", tag: "16/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
-      { t: "Correção da troca de senha obrigatória", d: "Após redefinir a senha na troca obrigatória do primeiro acesso, o usuário continuava na mesma tela em vez de seguir para a página inicial; correção com teste em aberto (issue #33)", tag: "17/12" },
+      { t: "Correção da troca de senha obrigatória", d: "Após redefinir a senha na troca obrigatória do primeiro acesso, o usuário continuava na mesma tela em vez de seguir para a página inicial; correção pronta: após a troca, a página inicial é recarregada por completo, e o teste automatizado cobre o fluxo; aguardando revisão (issue #33, PR #34)", tag: "17/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
       { t: "Fase 6 — Discussão", d: "Núcleos por tema e curso", tag: "" },
