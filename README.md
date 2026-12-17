@@ -24,3 +24,30 @@ npm run publish   # checa tipos, gera o build e copia para ../index.html
 1. Edite o `DEFAULT` em `app/src/data.ts` (colunas, cartões, ramos).
 2. Suba `BOARD_VERSION` no mesmo arquivo — quem já abriu a página recebe os cartões novos sem perder os próprios.
 3. Rode `npm run publish` e faça commit do `index.html` junto com o código.
+
+## Sincronização (PocketBase)
+
+Com um servidor PocketBase configurado, parte do quadro passa a ser compartilhada entre os visitantes.
+
+**O que sincroniza**
+
+- Etiquetas dos cartões padrão (os que vêm do `DEFAULT` em `app/src/data.ts`).
+- Sugestões.
+
+**O que continua local (`localStorage`)**
+
+- Cartões próprios criados pelo visitante.
+- Ramos do mapa mental.
+- Ordem dos cartões.
+
+**Configuração no build**
+
+Defina `VITE_PB_URL` (veja `app/.env.example`) **antes** de rodar `npm run publish`. O valor é embutido no `index.html` gerado, então mudar a variável depois exige um novo publish. Sem `VITE_PB_URL`, o app funciona só com `localStorage`, sem requisições ao servidor.
+
+```bash
+cd app
+# defina VITE_PB_URL (ex.: em app/.env.local ou no ambiente)
+npm run publish
+```
+
+Instalação e configuração do servidor (Coolify, schema, usuários Editor, CORS e rate limit): [pocketbase/README.md](pocketbase/README.md).

@@ -31,17 +31,25 @@ export function ConfirmDialog({ request, onClose }: { request: ConfirmRequest | 
 
 /* ---------- Cartão do kanban ---------- */
 export type CardDraft = { t: string; d: string; tag: string; col: number }
-export type CardDialogRequest = { mode: "create" | "edit"; initial: CardDraft; onSave: (v: CardDraft) => void; onDelete?: () => void }
+export type CardDialogRequest = {
+  mode: "create" | "edit"; initial: CardDraft; onSave: (v: CardDraft) => void | Promise<void>; onDelete?: () => void
+  cardId?: number | string
+  /** Etiqueta somente leitura (cartão padrão sem Editor autenticado, com sincronização ativa). */
+  tagLocked?: boolean
+}
 
 export function CardDialog({ request, cols, onClose }: { request: CardDialogRequest | null; cols: Column[]; onClose: () => void }) {
   const [v, setV] = useState<CardDraft>({ t: "", d: "", tag: "", col: 0 })
   const [touched, setTouched] = useState(false)
   useEffect(() => { if (request) { setV(request.initial); setTouched(false) } }, [request])
   const invalid = !v.t.trim()
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setTouched(true)
     if (invalid || !request) return
-    request.onSave({ ...v, t: v.t.trim(), d: v.d.trim(), tag: v.tag.trim() }); onClose()
+    try {
+      await request.onSave({ ...v, t: v.t.trim(), d: v.d.trim(), tag: v.tag.trim() })
+    } catch { return } // falha ao salvar: o diálogo permanece aberto
+    onClose()
   }
   const editing = request?.mode === "edit"
   return (
@@ -64,7 +72,9 @@ export function CardDialog({ request, cols, onClose }: { request: CardDialogRequ
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
               <Label htmlFor="card-tag">Etiqueta</Label>
-              <Input id="card-tag" value={v.tag} placeholder="Ex.: 15/12, chefia" onChange={(e) => setV({ ...v, tag: e.target.value })} />
+              <Input id="card-tag" value={v.tag} maxLength={60} readOnly={!!request?.tagLocked} aria-describedby={request?.tagLocked ? "card-tag-hint" : undefined}
+                placeholder="Ex.: 15/12, chefia" onChange={(e) => setV({ ...v, tag: e.target.value })} />
+              {request?.tagLocked && <p id="card-tag-hint" className="text-muted-foreground text-xs">Entre para editar etiquetas</p>}
             </div>
             <div className="grid gap-2">
               <Label>Coluna</Label>
@@ -141,6 +151,57 @@ export function TextDialog({ request, onClose }: { request: TextDialogRequest | 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
             <Button type="submit" disabled={!text.trim()}>{request?.submitLabel ?? "Salvar"}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/* ---------- Login de Editores ---------- */
+/** `onSubmit` deve rejeitar quando as credenciais forem inválidas; o diálogo então permanece aberto com erro inline. */
+export function LoginDialog({ open, onSubmit, onClose }: {
+  open: boolean
+  onSubmit: (email: string, password: string) => Promise<void>
+  onClose: () => void
+}) {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { if (open) { setEmail(""); setPassword(""); setError(""); setBusy(false) } }, [open])
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy) return
+    if (!email.trim() || !password) { setError("Informe e-mail e senha."); return }
+    setBusy(true); setError("")
+    try {
+      await onSubmit(email.trim(), password)
+      setBusy(false); onClose()
+    } catch {
+      setBusy(false); setError("E-mail ou senha inválidos.")
+    }
+  }
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-[420px]">
+        <form onSubmit={submit} className="grid gap-5">
+          <DialogHeader>
+            <DialogTitle>Entrar</DialogTitle>
+            <DialogDescription>Acesso para editores: etiquetas dos cartões e status das sugestões.</DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-2">
+            <Label htmlFor="login-email">E-mail</Label>
+            <Input id="login-email" type="email" autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="login-password">Senha</Label>
+            <Input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          </div>
+          {error && <p role="alert" className="text-destructive text-xs">{error}</p>}
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
+            <Button type="submit" disabled={busy}>{busy ? "Entrando…" : "Entrar"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

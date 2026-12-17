@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import {
   Download, FileText, GraduationCap, KanbanSquare, ListTree, MessageSquare, MoreHorizontal, Network, Plus, RotateCcw, Search, Send, Upload,
@@ -9,14 +9,16 @@ import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Toaster } from "@/components/ui/sonner"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { CardDialog, ConfirmDialog, TextDialog, type CardDialogRequest, type ConfirmRequest, type TextDialogRequest } from "@/components/dialogs"
+import { CardDialog, ConfirmDialog, LoginDialog, TextDialog, type CardDialogRequest, type ConfirmRequest, type TextDialogRequest } from "@/components/dialogs"
 import { Kanban } from "@/components/Kanban"
 import { MindMap, type BranchHandlers } from "@/components/MindMap"
 import { Structure } from "@/components/Structure"
 import { Rules } from "@/components/Rules"
 import { Suggestions } from "@/components/Suggestions"
-import { REPO_ISSUES, freshDefault, parseImport, uid } from "@/data"
+import { REPO_ISSUES, freshDefault, isFixed, parseImport, uid } from "@/data"
 import { useBoard } from "@/store"
+import { SYNC_ENABLED, login, logout } from "@/lib/pb"
+import { connectionLabel, remoteTagMessage } from "@/sync"
 
 const TABS = ["kanban", "mapa", "estrutura", "regras", "sugestoes"] as const
 type TabId = (typeof TABS)[number]
@@ -26,7 +28,16 @@ const initialTab = (): TabId => {
 }
 
 export default function App() {
-  const { state, setState, update } = useBoard()
+  const { state, setState, update, editor, pending, registerSuggestion, setSuggestionStatus, connection, saveCardTag, onRemoteTag } = useBoard()
+  const [loginOpen, setLoginOpen] = useState(false)
+  const openCardId = useRef<string | null>(null)
+  const label = connectionLabel(SYNC_ENABLED, connection === "online")
+
+  useEffect(() => {
+    onRemoteTag((cardId, who) => { if (openCardId.current === cardId) toast(remoteTagMessage(who)) })
+    return () => onRemoteTag(null)
+  }, [onRemoteTag])
+  const closeCard = () => { openCardId.current = null; setCardReq(null) }
   const [tab, setTab] = useState<TabId>(initialTab)
   const [query, setQuery] = useState("")
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
@@ -39,7 +50,7 @@ export default function App() {
   /* ---------- Cartões ---------- */
   const askDeleteCard = (ci: number, id: string) => {
     const card = state.cols[ci]?.cards.find((k) => k.id === id)
-    setCardReq(null)
+    closeCard()
     setConfirm({
       title: "Excluir cartão?",
       description: `“${card?.t ?? ""}” será removido do quadro neste navegador. Você pode restaurar o quadro original pelo menu Dados.`,
@@ -53,9 +64,18 @@ export default function App() {
   const editCard = (ci: number, id: string) => {
     const k = state.cols[ci].cards.find((x) => x.id === id)
     if (!k) return
+    openCardId.current = id
     setCardReq({
-      mode: "edit", initial: { t: k.t, d: k.d, tag: k.tag, col: ci },
-      onSave: (v) => {
+      mode: "edit", initial: { t: k.t, d: k.d, tag: k.tag, col: ci }, cardId: id,
+      tagLocked: SYNC_ENABLED && isFixed(id) && !editor,
+      onSave: async (v) => {
+        if (SYNC_ENABLED && isFixed(id) && editor) {
+          try { await saveCardTag(id, v.tag) }
+          catch (e) {
+            toast.error("Não foi possível salvar a etiqueta", { description: e instanceof Error ? e.message : undefined })
+            throw e
+          }
+        }
         update((s) => {
           const from = s.cols[ci], idx = from.cards.findIndex((x) => x.id === id)
           const card = { ...from.cards[idx], t: v.t, d: v.d, tag: v.tag }
@@ -144,6 +164,18 @@ export default function App() {
             <h1 className="truncate text-[15px] leading-tight font-semibold tracking-tight">Portal de Treinamento</h1>
             <p className="text-muted-foreground truncate text-xs">LMS de Educação Corporativa · Painel do projeto</p>
           </div>
+          <span role="status" className="text-muted-foreground flex items-center gap-1.5 text-xs" title={label}>
+            {label !== "sem servidor configurado" && (
+              <span className={`size-2 rounded-full ${label === "sincronizado" ? "bg-emerald-500" : "bg-gray-400"}`} />
+            )}
+            <span className="hidden md:inline">{label}</span>
+          </span>
+          {SYNC_ENABLED && (editor
+            ? <>
+                <span className="hidden max-w-32 truncate text-xs sm:inline">{editor.name}</span>
+                <Button variant="outline" size="sm" onClick={() => { logout(); toast("Você saiu") }}>Sair</Button>
+              </>
+            : <Button variant="outline" size="sm" onClick={() => setLoginOpen(true)}>Entrar</Button>)}
           <Button onClick={() => addCard()} className="hidden sm:inline-flex"><Plus /> Novo cartão</Button>
           <Button onClick={() => addCard()} size="icon" className="sm:hidden" aria-label="Novo cartão"><Plus /></Button>
           <DropdownMenu>
@@ -218,8 +250,8 @@ export default function App() {
           <TabsContent value="regras"><Rules /></TabsContent>
           <TabsContent value="sugestoes">
             <Suggestions
-              items={state.suggestions}
-              onRegister={(name, text) => { update((s) => { s.suggestions.push({ name, text, date: new Date().toLocaleString("pt-BR") }) }); toast.success("Sugestão registrada") }}
+              suggestions={state.suggestions} pending={pending} editor={!!editor}
+              onRegister={registerSuggestion} onStatusChange={setSuggestionStatus}
               onIssue={suggestionIssue}
             />
           </TabsContent>
@@ -230,7 +262,8 @@ export default function App() {
         As alterações ficam salvas neste navegador e podem ser exportadas pelo menu Dados.
       </footer>
 
-      <CardDialog request={cardReq} cols={state.cols} onClose={() => setCardReq(null)} />
+      <CardDialog request={cardReq} cols={state.cols} onClose={closeCard} />
+      <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} onSubmit={async (email, pw) => { await login(email, pw); toast.success("Você entrou") }} />
       <TextDialog request={textReq} onClose={() => setTextReq(null)} />
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
       <Toaster position="bottom-right" richColors />

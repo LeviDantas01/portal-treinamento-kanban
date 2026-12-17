@@ -1,0 +1,194 @@
+[
+  {
+    "id": "pbc_card_tags01",
+    "name": "card_tags",
+    "type": "base",
+    "system": false,
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.auth.id != \"\"",
+    "updateRule": "@request.auth.id != \"\"",
+    "deleteRule": null,
+    "fields": [
+      {
+        "id": "text3208210256",
+        "name": "id",
+        "type": "text",
+        "system": true,
+        "primaryKey": true,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "[a-z0-9]{15}",
+        "pattern": "^[a-z0-9]+$",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "id": "text_ct_card_id",
+        "name": "card_id",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "",
+        "pattern": "",
+        "primaryKey": false,
+        "min": 0,
+        "max": 120
+      },
+      {
+        "id": "text_ct_tag",
+        "name": "tag",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "",
+        "pattern": "",
+        "primaryKey": false,
+        "min": 0,
+        "max": 60
+      },
+      {
+        "id": "relation_ct_upd_by",
+        "name": "updated_by",
+        "type": "relation",
+        "system": false,
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": false,
+        "minSelect": 0,
+        "maxSelect": 1
+      },
+      {
+        "id": "text_ct_upd_name",
+        "name": "updated_by_name",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "",
+        "pattern": "",
+        "primaryKey": false,
+        "min": 0,
+        "max": 60
+      },
+      {
+        "id": "autodate_ct_created",
+        "name": "created",
+        "type": "autodate",
+        "system": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "autodate_ct_updated",
+        "name": "updated",
+        "type": "autodate",
+        "system": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_card_tags_card_id` ON `card_tags` (`card_id`)"
+    ]
+  },
+  {
+    "id": "pbc_suggestions1",
+    "name": "suggestions",
+    "type": "base",
+    "system": false,
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.body.status:isset = false",
+    "updateRule": "@request.auth.id != \"\"",
+    "deleteRule": "@request.auth.id != \"\"",
+    "fields": [
+      {
+        "id": "text3208210256",
+        "name": "id",
+        "type": "text",
+        "system": true,
+        "primaryKey": true,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "[a-z0-9]{15}",
+        "pattern": "^[a-z0-9]+$",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "id": "text_sg_name",
+        "name": "name",
+        "type": "text",
+        "system": false,
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "",
+        "pattern": "",
+        "primaryKey": false,
+        "min": 0,
+        "max": 60
+      },
+      {
+        "id": "text_sg_text",
+        "name": "text",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "autogeneratePattern": "",
+        "pattern": "",
+        "primaryKey": false,
+        "min": 0,
+        "max": 2000
+      },
+      {
+        "id": "select_sg_status",
+        "name": "status",
+        "type": "select",
+        "system": false,
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSelect": 1,
+        "values": ["nova", "vista", "virou_issue", "descartada"]
+      },
+      {
+        "id": "autodate_sg_created",
+        "name": "created",
+        "type": "autodate",
+        "system": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "autodate_sg_updated",
+        "name": "updated",
+        "type": "autodate",
+        "system": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": []
+  }
+]
