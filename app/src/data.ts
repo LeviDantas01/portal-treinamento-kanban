@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 15
+export const BOARD_VERSION = 16
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -28,9 +28,11 @@ export const DEFAULT: RawState = {
       { t: "Correção do botão Próxima", d: "Após concluir aula opcional, o botão aparecia liberado com a próxima obrigatória ainda bloqueada; agora só libera quando a sequência permite (PR #27, issue #26)", tag: "16/12" },
       { t: "Primeiro deploy (MVP interno)", d: "Fases 0–4 e correções levadas da develop para a master, que agora alimenta a publicação no Coolify (PR #32)", tag: "16/12" },
       { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública e carga horária configurável por curso; correções da revisão incluídas (banco de perguntas em curso publicado, marcos visíveis ao admin da organização em cursos globais e ordem de aulas e exercícios no módulo — issues #29, #30, #31); mesclada na develop (PR #28)", tag: "16/12" },
+      { t: "Correção da troca de senha obrigatória", d: "Após redefinir a senha na troca obrigatória do primeiro acesso, o usuário continuava na mesma tela; agora segue direto para a página inicial com os cursos, com teste automatizado do fluxo; mesclada na develop (issue #33, PR #34)", tag: "17/12" },
+      { t: "Release de 17/12 (Fase 5 em produção)", d: "Exercícios, avaliações, histórico de reprovações, certificado e a correção da troca de senha levados da develop para a master e publicados no Coolify (PR #36); a partir de agora o release develop → master passa a ser diário, com validação das correções e testes antes de publicar", tag: "17/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
-      { t: "Correção da troca de senha obrigatória", d: "Após redefinir a senha na troca obrigatória do primeiro acesso, o usuário continuava na mesma tela em vez de seguir para a página inicial; correção pronta: após a troca, a página inicial é recarregada por completo, e o teste automatizado cobre o fluxo; aguardando revisão (issue #33, PR #34)", tag: "17/12" },
+      { t: "Testes em produção — release 17/12", d: "Roteiro de testes manuais do que entrou no release (troca de senha, login dos três papéis, exercícios e avaliações, prazo da matrícula, certificado) sendo conferido no ambiente publicado (issue #37)", tag: "17/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
       { t: "Fase 6 — Discussão", d: "Núcleos por tema e curso", tag: "" },
