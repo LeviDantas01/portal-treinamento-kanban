@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 17
+export const BOARD_VERSION = 18
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -34,6 +34,7 @@ export const DEFAULT: RawState = {
     { name: "Em andamento", color: "#2563eb", cards: [
       { t: "Testes em produção — release 17/12", d: "Roteiro de testes manuais do que entrou no release (troca de senha, login dos três papéis, exercícios e avaliações, prazo da matrícula, certificado) sendo conferido no ambiente publicado; o item de ordem no módulo falhou e virou correção (issues #37, #38)", tag: "17/12" },
       { t: "Correção da posição do exercício no módulo", d: "Encontrado no teste do release: o exercício movido entre as aulas é liberado na posição certa, mas o aluno ainda o vê depois da última aula (e a aula seguinte aparece bloqueada sem explicação) e a tela do módulo no admin não mostra onde ele está; o esperado é exibir o exercício na posição escolhida para aluno e admin. Ajuste menor no mesmo relato: o progresso da matrícula no admin conta a aula opcional no total (issue #38)", tag: "17/12" },
+      { t: "Correção do horário em \"Arquivos da aula\"", d: "Na edição de aula do admin, o horário de envio dos arquivos às vezes aparece com 3 horas a mais (fuso UTC) em vez do horário de Brasília; o esperado é mostrar sempre o horário de Brasília, como no restante do portal, e revisar outras telas do admin com o mesmo problema (issue #39)", tag: "17/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
       { t: "Fase 6 — Discussão", d: "Núcleos por tema e curso", tag: "" },
