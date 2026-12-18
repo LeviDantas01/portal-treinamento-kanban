@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 23
+export const BOARD_VERSION = 24
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -42,12 +42,12 @@ export const DEFAULT: RawState = {
       { t: "Release de 18/12 — correções da Discussão", d: "Correções da exclusão de curso, das permissões de moderação e dos ajustes de tela da Discussão levadas da develop para a master e publicadas no Coolify, sem atualização de banco (PR #53)", tag: "18/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
-      { t: "Exercícios na tela do módulo do admin", d: "Desmembrado da correção da posição do exercício: a página do módulo no admin lista só as aulas, então o gestor não vê onde o exercício está; o esperado é mostrar aulas e exercícios na ordem real, a mesma que o aluno vê, com acesso ao exercício e as setas de reordenar. Junto, conferir se o progresso da matrícula deve contar só os itens obrigatórios (hoje a aula opcional entra no total) (issue #51)", tag: "18/12" },
+      { t: "Exercícios na tela do módulo do admin", d: "Desmembrado da correção da posição do exercício: a página do módulo no admin lista só as aulas, então o gestor não vê onde o exercício está; o esperado é mostrar aulas e exercícios na ordem real, a mesma que o aluno vê, com acesso ao exercício e as setas de reordenar. Junto, conferir se o progresso da matrícula deve contar só os itens obrigatórios (hoje a aula opcional entra no total) — o percentual passa a ser o mesmo em todas as telas e nos relatórios. Agendado para entrar junto com a Fase 7 (issue #51)", tag: "18/12" },
       { t: "Testes em produção — release 17/12", d: "Roteiro de testes manuais do que entrou no release (troca de senha, login dos três papéis, exercícios e avaliações, prazo da matrícula, certificado) sendo conferido no ambiente publicado; o item de ordem no módulo falhou, foi corrigido (PR #48) e publicado no release da noite (issues #37, #38)", tag: "17/12" },
-      { t: "Pendências da revisão: documentação e limpeza", d: "Retirar da documentação o modelo antigo de quiz, marcar como decididos os pontos já resolvidos nas fases 3 a 6, definir qual é a fonte única das regras e do mapa (hoje em três cópias), apagar branches já mescladas e evitar que \"Comunicar alterações\" falhe com o quadro grande (issue #44)", tag: "17/12" },
+      { t: "Pendências da revisão: documentação e limpeza", d: "Retirar da documentação o modelo antigo de quiz, marcar como decididos os pontos já resolvidos nas fases 3 a 6, definir qual é a fonte única das regras e do mapa (hoje em três cópias), apagar branches já mescladas e evitar que \"Comunicar alterações\" falhe com o quadro grande; a retirada do modelo antigo de quiz e a marcação dos pontos decididos entram na documentação da Fase 7 (issue #44)", tag: "18/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
-      { t: "Fase 7 — Relatórios", d: "Por organização/grupo/trilha, CSV", tag: "" },
+      { t: "Fase 7 — Relatórios", d: "Escopo detalhado e pronto para começar (PR #54): progresso por organização, grupo, trilha, curso e aluno (matriculados, não iniciados, em andamento, concluídos, expirados, percentual, prazo e última atividade), avaliações (melhor nota, tentativas e marcos de reprovação; exercícios só como participação), certificados emitidos com código de verificação e visão da Discussão para moderação. Filtro por período (com a data de referência indicada na tela), organização, grupo, trilha e curso; exportação em planilha CSV com os mesmos filtros da tela, abrindo direto no Excel. O gestor da organização vê só a própria organização, inclusive em cursos globais; o administrador geral vê tudo. Inclui a tela do módulo do admin (#51) e a limpeza da documentação (#44)", tag: "18/12" },
       { t: "Fase 8 — Convites e e-mails", d: "Convite, aviso de prazo", tag: "" },
       { t: "Fase 9 — Release", d: "Backup testado, Coolify, checklist", tag: "" },
     ] },
