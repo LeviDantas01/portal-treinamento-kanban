@@ -59,7 +59,7 @@ const sections: Section[] = [
     <li>O autor pode <S>editar ou apagar a própria mensagem em até 30 minutos</S>. Ele não apaga um tópico que já tem resposta de outra pessoa nem uma mensagem que passou pela moderação — nesses casos só a moderação age.</li>
     <li>A administração da organização modera os núcleos da própria organização, e a administração geral modera todos: pode <S>fixar, fechar e ocultar</S> tópicos e respostas. Ocultar nunca apaga, e toda ação de moderação fica registrada de forma permanente.</li>
     <li>Para o aluno, a resposta oculta aparece apenas como “mensagem removida pela moderação”, sem o texto, e o tópico oculto some da lista e da busca.</li>
-    <li>Quem participa de um tópico recebe um <S>aviso no sino</S> do cabeçalho quando chega resposta nova (sem e-mail nesta versão), e a busca procura só nos núcleos que a pessoa pode ver.</li>
+    <li>Quem participa de um tópico recebe um <S>aviso no sino</S> do cabeçalho quando chega resposta nova (sem e-mail nesta versão; com a etapa de convites e e-mails, cada pessoa poderá ligar também o aviso por e-mail, que vem desligado), e a busca procura só nos núcleos que a pessoa pode ver.</li>
   </UL> },
   { id: "avaliacoes", title: "Exercícios e avaliações", body: <>
     <p>Exercícios de aprendizado e avaliações são <S>tópicos distintos</S>:</p>
@@ -94,6 +94,7 @@ const sections: Section[] = [
   </> },
   { id: "prazo", title: "Prazo, progresso e conclusão", body: <UL>
     <li>Ao iniciar um curso, o aluno tem <S>30 dias</S> para concluí-lo. O prazo é configurável: existe um prazo padrão da plataforma e, quando necessário, um prazo próprio por curso ou trilha.</li>
+    <li>O aluno será <S>avisado por e-mail 5 dias antes</S> de o prazo expirar; a antecedência pode ser ajustada no painel. O aviso chega uma única vez por matrícula e só para matrícula e usuário ativos (entra com a etapa de convites e e-mails).</li>
     <li>Se o prazo vencer sem a conclusão, a tentativa expira e o aluno <S>recomeça do zero</S>, apagando todo o progresso da tentativa anterior, inclusive avaliações já aprovadas. O histórico expirado fica guardado só para consulta da administração.</li>
     <li>Um módulo só é concluído quando suas etapas obrigatórias são concluídas e, havendo avaliação do módulo, ela é aprovada.</li>
     <li>O curso só é concluído quando todas as exigências obrigatórias são cumpridas dentro do prazo, incluindo a avaliação final, quando houver.</li>
@@ -124,7 +125,6 @@ const sections: Section[] = [
   { id: "decidir", title: "Pontos para decidir", body: (
     <div className="grid gap-3 sm:grid-cols-2">
       {[
-        ["Aviso antes do vencimento", "Avisar o aluno por e-mail antes de o prazo expirar? Com quantos dias de antecedência?"],
         ["Certificado de trilha", "Emitir certificado ao concluir uma trilha inteira, além do certificado por curso?"],
         ["Papel de instrutor", "Manter a administração concentrada ou criar papel separado para quem produz conteúdo, se a equipe crescer?"],
         ["Comercial", "Como a ferramenta será oferecida a outras unidades (licença, cobrança e suporte) — não bloqueia a construção, mas o modelo de organizações já nasce preparado para isso."],

@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 27
+export const BOARD_VERSION = 28
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -43,18 +43,18 @@ export const DEFAULT: RawState = {
       { t: "Fase 7 — Relatórios", d: "Quatro relatórios para a administração — progresso por organização, grupo, trilha, curso e aluno (matriculados, em andamento, concluídos, expirados, percentual médio, prazo restante e última atividade), avaliações e exercícios (notas, tentativas e marcos de reprovação; exercício só como participação), certificados emitidos com código de verificação e Discussão (núcleos ativos e tópicos recentes, só com contagens, sem expor conteúdo oculto). Filtros por período, organização (só para o administrador geral), grupo, trilha e curso, com paginação, e exportação em planilha CSV igual à tela, abrindo direto no Excel. O percentual de progresso conta só os itens obrigatórios, o mesmo que o aluno vê. A diferença de Sim/Não entre tela e planilha foi corrigida antes do merge; mesclada na develop com a documentação da fase (PR #55, PR #58, issue #56)", tag: "18/12" },
       { t: "Exercícios na tela do módulo do admin", d: "A página do módulo no admin agora lista aulas e exercícios na ordem real, a mesma que o aluno vê; e a contagem de progresso passou a considerar só os itens obrigatórios, igual em todas as telas e nos relatórios. Entrou junto com a Fase 7 (PR #55, issue #51 fechada)", tag: "18/12" },
       { t: "Release de 18/12 (tarde) — Fase 7 em produção", d: "Relatórios da Fase 7, a tela do módulo do admin e a documentação da fase levados da develop para a master e publicados no Coolify, com atualização do banco só para acelerar as consultas dos relatórios, sem mexer em dados (PR #59)", tag: "18/12" },
-      { t: "Filtro de trilha no relatório de certificados", d: "Corrigido: com o filtro de trilha, os relatórios de certificados, progresso e avaliações passam a usar o mesmo critério — só entram alunos que receberam a trilha (diretamente, pelo grupo ou pela organização) e que fazem cursos dela. Os resultados de progresso e avaliações continuam iguais; o de certificados deixa de mostrar quem concluiu o curso sem ter a trilha. Mesclado na develop (PR #60, issue #57); o envio para produção está no release aberto (PR #61)", tag: "18/12" },
+      { t: "Filtro de trilha no relatório de certificados", d: "Corrigido: com o filtro de trilha, os relatórios de certificados, progresso e avaliações passam a usar o mesmo critério — só entram alunos que receberam a trilha (diretamente, pelo grupo ou pela organização) e que fazem cursos dela. Os resultados de progresso e avaliações continuam iguais; o de certificados deixa de mostrar quem concluiu o curso sem ter a trilha. Mesclado na develop (PR #60) e publicado em produção no release de 18/12 à noite, sem mudança de tela nem de banco (PR #61, issue #57 fechada)", tag: "18/12" },
+      { t: "Aviso de prazo", d: "Decidido: o aluno é avisado por e-mail 5 dias antes de o prazo do curso expirar, com a antecedência ajustável no painel. Entra na Fase 8 (convites e e-mails)", tag: "18/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
       { t: "Testes em produção — release 17/12", d: "Roteiro de testes manuais do que entrou no release (troca de senha, login dos três papéis, exercícios e avaliações, prazo da matrícula, certificado) sendo conferido no ambiente publicado; o item de ordem no módulo falhou, foi corrigido (PR #48) e publicado no release da noite (issues #37, #38)", tag: "17/12" },
       { t: "Pendências da revisão: documentação e limpeza", d: "A retirada do modelo antigo de quiz da documentação e a marcação dos pontos já decididos nas fases 3 a 6 foram concluídas com a documentação da Fase 7 (PR #58). Seguem pendentes: definir qual é a fonte única das regras e do mapa (hoje em três cópias), apagar branches já mescladas e evitar que \"Comunicar alterações\" falhe com o quadro grande (issue #44)", tag: "18/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
-      { t: "Fase 8 — Convites e e-mails", d: "Convite, aviso de prazo", tag: "" },
+      { t: "Fase 8 — Convites e e-mails", d: "Escopo detalhado e decisões fechadas, pronta para começar. Convite por e-mail com papel, organização e matrículas já definidos (link de uso único com validade, reenviar e cancelar; quem já tem conta não recebe convite); \"Esqueci a senha\" no login, sem revelar quem tem conta; e-mails de convite, senha, matrícula e trilha atribuída, aviso de prazo (5 dias antes), certificado emitido e resposta na discussão (desligado por padrão, cada pessoa pode ligar), com nome e logo da organização. Envio por um provedor de e-mail transacional; falha no envio não trava o uso, fica registrada e é tentada de novo pela rotina diária, com tela de acompanhamento para a administração geral (PR #62)", tag: "18/12" },
       { t: "Fase 9 — Release", d: "Backup testado, Coolify, checklist", tag: "" },
     ] },
     { name: "Aguardando decisão", color: "#d97706", cards: [
-      { t: "Aviso de prazo", d: "Quantos dias antes avisar o aluno?", tag: "chefia" },
       { t: "Certificado de trilha", d: "Emitir além do certificado de curso?", tag: "chefia" },
       { t: "Papel de instrutor", d: "Criar se a equipe de conteúdo crescer", tag: "chefia" },
       { t: "Modelo comercial", d: "Licença/cobrança p/ outras unidades", tag: "chefia" },
