@@ -7,7 +7,7 @@ export type BoardState = { version: number; cols: Column[]; branches: Branch[]; 
 export const STORAGE_KEY = "portal-kanban"
 
 // Para publicar uma atualização do quadro: editar o DEFAULT e subir BOARD_VERSION.
-export const BOARD_VERSION = 18
+export const BOARD_VERSION = 19
 
 type RawCard = Omit<Card, "id"> & { id?: string }
 type RawState = Omit<BoardState, "cols"> & { cols: (Omit<Column, "cards"> & { cards: RawCard[] })[] }
@@ -30,14 +30,17 @@ export const DEFAULT: RawState = {
       { t: "Fase 5 — Exercícios e avaliações", d: "Exercícios com feedback, avaliações de módulo e final com marco de reprovação, certificado em PDF com verificação pública e carga horária configurável por curso; correções da revisão incluídas (banco de perguntas em curso publicado, marcos visíveis ao admin da organização em cursos globais e ordem de aulas e exercícios no módulo — issues #29, #30, #31); mesclada na develop (PR #28)", tag: "16/12" },
       { t: "Correção da troca de senha obrigatória", d: "Após redefinir a senha na troca obrigatória do primeiro acesso, o usuário continuava na mesma tela; agora segue direto para a página inicial com os cursos, com teste automatizado do fluxo; mesclada na develop (issue #33, PR #34)", tag: "17/12" },
       { t: "Release de 17/12 (Fase 5 em produção)", d: "Exercícios, avaliações, histórico de reprovações, certificado e a correção da troca de senha levados da develop para a master e publicados no Coolify (PR #36); a partir de agora o release develop → master passa a ser diário, com validação das correções e testes antes de publicar", tag: "17/12" },
+      { t: "Fase 6 — Discussão", d: "Núcleos de discussão por curso e por tema, com tópicos e respostas, moderação (fixar, fechar e ocultar, sempre com registro), avisos no sino do cabeçalho, busca dentro dos núcleos que a pessoa pode ver e isolamento por organização; regras da fase registradas na documentação; mesclada na develop, ainda não publicada em produção (PR #40, PR #41)", tag: "17/12" },
+      { t: "Revisão geral do portal e do quadro", d: "Conferência item a item da revisão de bugs, segurança e documentação: progresso, exclusão de histórico, login, SCORM isolado, isolamento entre organizações e atualização do quadro resolvidos; o que sobrou (documentação e limpeza) segue em nova issue (issue #9 fechada, #44)", tag: "17/12" },
     ] },
     { name: "Em andamento", color: "#2563eb", cards: [
       { t: "Testes em produção — release 17/12", d: "Roteiro de testes manuais do que entrou no release (troca de senha, login dos três papéis, exercícios e avaliações, prazo da matrícula, certificado) sendo conferido no ambiente publicado; o item de ordem no módulo falhou e virou correção (issues #37, #38)", tag: "17/12" },
       { t: "Correção da posição do exercício no módulo", d: "Encontrado no teste do release: o exercício movido entre as aulas é liberado na posição certa, mas o aluno ainda o vê depois da última aula (e a aula seguinte aparece bloqueada sem explicação) e a tela do módulo no admin não mostra onde ele está; o esperado é exibir o exercício na posição escolhida para aluno e admin. Ajuste menor no mesmo relato: o progresso da matrícula no admin conta a aula opcional no total (issue #38)", tag: "17/12" },
       { t: "Correção do horário em \"Arquivos da aula\"", d: "Na edição de aula do admin, o horário de envio dos arquivos às vezes aparece com 3 horas a mais (fuso UTC) em vez do horário de Brasília; o esperado é mostrar sempre o horário de Brasília, como no restante do portal, e revisar outras telas do admin com o mesmo problema (issue #39)", tag: "17/12" },
+      { t: "Ajustes de tela da Discussão", d: "Achados no teste da fase 6: o autor ainda vê os botões Editar e Apagar em conteúdo que passou pela moderação (a plataforma recusa a ação, mas os botões não deveriam aparecer) e a fila de moderação mostra \"Resposta oculto\" em vez de \"Resposta oculta\" (issue #43)", tag: "17/12" },
+      { t: "Pendências da revisão: documentação e limpeza", d: "Retirar da documentação o modelo antigo de quiz, marcar como decididos os pontos já resolvidos nas fases 3 a 6, definir qual é a fonte única das regras e do mapa (hoje em três cópias), apagar branches já mescladas e evitar que \"Comunicar alterações\" falhe com o quadro grande (issue #44)", tag: "17/12" },
     ] },
     { name: "Planejado", color: "#9333ea", cards: [
-      { t: "Fase 6 — Discussão", d: "Núcleos por tema e curso", tag: "" },
       { t: "Fase 7 — Relatórios", d: "Por organização/grupo/trilha, CSV", tag: "" },
       { t: "Fase 8 — Convites e e-mails", d: "Convite, aviso de prazo", tag: "" },
       { t: "Fase 9 — Release", d: "Backup testado, Coolify, checklist", tag: "" },
@@ -53,7 +56,7 @@ export const DEFAULT: RawState = {
     { name: "Organizações", color: "#2563eb", items: ["Admin da organização", "Grupos", "Isolamento de dados", "Customização (logo/cor)", "Vendável p/ outras unidades"] },
     { name: "Conteúdo", color: "#16a34a", items: ["Cursos e módulos", "Trilhas de conhecimento", "Klingo e KLIS (primeiros)", "Aulas: vídeo, SCORM, Word, PDF, imagens, link"] },
     { name: "Aluno", color: "#9333ea", items: ["Convite e matrícula", "Progresso e prazo de 30 dias", "Exercícios (prática)", "Avaliações (nota e marco)", "Certificado verificável"] },
-    { name: "Comunidade", color: "#db2777", items: ["Discussão por tema", "Discussão por curso", "Moderação"] },
+    { name: "Comunidade", color: "#db2777", items: ["Discussão por tema", "Discussão por curso", "Moderação", "Busca nas discussões", "Avisos no sino"] },
     { name: "Gestão", color: "#d97706", items: ["Relatórios por org/grupo/trilha", "Convites e e-mails", "Aviso de prazo", "Backup e release (Coolify)"] },
   ],
   suggestions: [],

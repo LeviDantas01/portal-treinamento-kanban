@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { NOTION_URL } from "@/data"
 
-const UPDATED = "16/12/2026"
+const UPDATED = "17/12/2026"
 
 type Section = { id: string; title: string; body: React.ReactNode }
 
@@ -53,7 +53,13 @@ const sections: Section[] = [
   { id: "discussao", title: "Núcleos de discussão", body: <UL>
     <li>A plataforma tem <S>núcleos de discussão por tema e por curso</S>, para dúvidas e troca de experiências entre os alunos.</li>
     <li>Só participa quem tem acesso àquele curso ou àquela organização. Discussão de uma organização não é visível para outra.</li>
-    <li>A administração modera os núcleos: pode fixar, fechar e ocultar tópicos e respostas inadequados.</li>
+    <li>No núcleo do curso participa quem está <S>matriculado</S> naquele curso, enquanto o curso estiver publicado. Matrícula ainda não iniciada conta como ativa; quem teve a matrícula <S>expirada continua lendo</S>, mas não publica mais. Aluno sem organização fica fora da discussão.</li>
+    <li>Os núcleos por tema ficam na organização; um tema comum só aparece para as organizações liberadas para ele. Não há discussão aberta sem login.</li>
+    <li>O texto aceita formatação simples (negrito, itálico, listas e links) e é limpo pela plataforma antes de ser guardado e exibido, sem scripts nem conteúdo perigoso.</li>
+    <li>O autor pode <S>editar ou apagar a própria mensagem em até 30 minutos</S>. Ele não apaga um tópico que já tem resposta de outra pessoa nem uma mensagem que passou pela moderação — nesses casos só a moderação age.</li>
+    <li>A administração da organização modera os núcleos da própria organização, e a administração geral modera todos: pode <S>fixar, fechar e ocultar</S> tópicos e respostas. Ocultar nunca apaga, e toda ação de moderação fica registrada de forma permanente.</li>
+    <li>Para o aluno, a resposta oculta aparece apenas como “mensagem removida pela moderação”, sem o texto, e o tópico oculto some da lista e da busca.</li>
+    <li>Quem participa de um tópico recebe um <S>aviso no sino</S> do cabeçalho quando chega resposta nova (sem e-mail nesta versão), e a busca procura só nos núcleos que a pessoa pode ver.</li>
   </UL> },
   { id: "avaliacoes", title: "Exercícios e avaliações", body: <>
     <p>Exercícios de aprendizado e avaliações são <S>tópicos distintos</S>:</p>
@@ -125,7 +131,7 @@ const sections: Section[] = [
       ))}
     </div>
   ) },
-  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Os ajustes finais dos formatos de aula também foram concluídos: imagens em tamanho legível, status de conclusão atualizado na hora e aula SCORM que não reinicia durante o uso. As próximas etapas, já planejadas, são: exercícios e avaliações distintos com certificado; núcleos de discussão; relatórios; convites e e-mails; e a preparação para uso real.</p> },
+  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Os ajustes finais dos formatos de aula também foram concluídos: imagens em tamanho legível, status de conclusão atualizado na hora e aula SCORM que não reinicia durante o uso. Os exercícios e avaliações distintos, com marco de reprovação e certificado verificável, já estão em uso. Os núcleos de discussão por curso e por tema, com moderação, avisos e busca, estão prontos e entram na próxima publicação. As próximas etapas, já planejadas, são: relatórios; convites e e-mails; e a preparação para uso real.</p> },
 ]
 
 const KEY_FACTS = [
