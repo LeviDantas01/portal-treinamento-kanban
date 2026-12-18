@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { NOTION_URL } from "@/data"
 
-const UPDATED = "17/12/2026"
+const UPDATED = "18/12/2026"
 
 type Section = { id: string; title: string; body: React.ReactNode }
 
@@ -107,7 +107,12 @@ const sections: Section[] = [
   { id: "admin", title: "Administração e relatórios", body: <UL>
     <li>Administração geral: organizações, cursos comuns, configurações gerais e visão de toda a plataforma.</li>
     <li>Administrador da organização: cursos, trilhas, grupos, usuários, matrículas e relatórios <S>somente da própria organização</S>.</li>
-    <li>Relatórios mostram, por organização, grupo, trilha, curso e aluno: quem está em curso, quem concluiu, quem expirou por prazo, notas e marcos de reprovação nas avaliações e certificados emitidos.</li>
+    <li>Há quatro <S>relatórios</S>: <S>progresso</S> (por organização, grupo, trilha, curso e aluno: matriculados, em andamento, concluídos, expirados, percentual médio, prazo restante e última atividade), <S>avaliações e exercícios</S> (notas, tentativas e marcos de reprovação; nos exercícios, só se o aluno participou), <S>certificados emitidos</S>, com o código de verificação, e <S>discussão</S> (núcleos ativos e tópicos recentes).</li>
+    <li>O percentual de progresso conta só os itens <S>obrigatórios</S> e é o mesmo que o aluno vê na sua área. Matrícula expirada aparece na lista, mas fica fora do percentual médio.</li>
+    <li>Os relatórios podem ser filtrados por <S>período</S>, organização (só para a administração geral), grupo, trilha e curso. O período considera a data de referência de cada relatório — início da matrícula, envio da avaliação, emissão do certificado ou criação do tópico — em dias pelo horário de Brasília.</li>
+    <li>O administrador da organização vê e exporta só a própria organização; em cursos comuns, vê apenas os alunos da sua organização.</li>
+    <li>Cada relatório pode ser <S>exportado em planilha</S> (CSV que abre direto no Excel) com os mesmos filtros, as mesmas linhas e os mesmos textos da tela.</li>
+    <li>O relatório de discussão nunca mostra o texto de conteúdo ocultado pela moderação nem o motivo da moderação: exibe só contagens e a situação dos tópicos.</li>
     <li>Nesta versão não há papel separado de instrutor; essa separação só será avaliada se a equipe de conteúdo crescer.</li>
   </UL> },
   { id: "conteudo", title: "Conteúdo e proteção das informações", body: <UL>
@@ -131,7 +136,7 @@ const sections: Section[] = [
       ))}
     </div>
   ) },
-  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Os ajustes finais dos formatos de aula também foram concluídos: imagens em tamanho legível, status de conclusão atualizado na hora e aula SCORM que não reinicia durante o uso. Os exercícios e avaliações distintos, com marco de reprovação e certificado verificável, já estão em uso. Os núcleos de discussão por curso e por tema, com moderação, avisos e busca, estão prontos e entram na próxima publicação. As próximas etapas, já planejadas, são: relatórios; convites e e-mails; e a preparação para uso real.</p> },
+  { id: "estado", title: "Estado atual", body: <p>Já funcionam o cadastro de cursos, módulos e aulas; a área do aluno, com reprodução das aulas e registro do progresso; as organizações com administração própria, grupos, trilhas e isolamento de dados; e os formatos de aula (vídeo, SCORM, Word, PDF, imagens e link), com a regra de conclusão de cada um. Os ajustes finais dos formatos de aula também foram concluídos: imagens em tamanho legível, status de conclusão atualizado na hora e aula SCORM que não reinicia durante o uso. Os exercícios e avaliações distintos, com marco de reprovação e certificado verificável, já estão em uso. Os núcleos de discussão por curso e por tema, com moderação, avisos e busca, também estão em uso. Os relatórios de progresso, avaliações, certificados e discussão, com exportação em planilha, estão prontos e publicados. As próximas etapas, já planejadas, são: convites e e-mails; e a preparação para uso real.</p> },
 ]
 
 const KEY_FACTS = [
